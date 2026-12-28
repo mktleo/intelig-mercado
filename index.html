@@ -53,7 +53,7 @@ nav.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
   border-radius:999px;cursor:pointer;font-size:14.5px;font-weight:600}
 .tab:hover{border-color:var(--cyan)}
 .tab.active{background:var(--blue);border-color:var(--blue);color:#fff}
-.controls{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin-bottom:18px}
+.controls{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;margin-bottom:18px}
 .controls input,.controls select{width:100%;padding:11px 13px;border:1px solid var(--border);
   border-radius:11px;background:var(--panel);color:var(--text);font-size:14.5px}
 .controls input:focus,.controls select:focus{outline:2px solid var(--cyan-bright);outline-offset:1px}
@@ -68,6 +68,19 @@ nav.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
 .badge.media{background:var(--chip);color:var(--cyan)}
 .badge.baixa{color:var(--muted)}
 .badge.estado{background:transparent;color:var(--muted)}
+.badge.review{background:var(--amber-bg);color:var(--amber);border-color:transparent}
+.quality{background:var(--panel2);border:1px solid var(--border);border-radius:11px;padding:10px 12px}
+.quality-head{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted)}
+.quality-head strong{color:var(--cyan);font-size:15px}
+.quality-bar{height:7px;background:var(--chip);border-radius:999px;overflow:hidden;margin:7px 0}
+.quality-fill{height:100%;background:var(--cyan);border-radius:999px}
+.quality-fill.low{background:var(--amber)}
+.quality-parts{font-size:12.5px;color:var(--muted)}
+.review-reason{font-size:13.5px;color:var(--amber)}
+.review-btns{display:flex;flex-wrap:wrap;gap:6px}
+.review-btn{border:1px solid var(--border);background:transparent;color:var(--text);padding:6px 11px;border-radius:999px;cursor:pointer;font-size:12.5px;font-weight:700}
+.review-btn:hover{border-color:var(--cyan);color:var(--cyan)}
+.review-btn.approve{background:var(--cyan);border-color:var(--cyan);color:#fff}
 .card h3{margin:0;font-size:18px;line-height:1.35}
 .facts{font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 14px}
 .card p{margin:0;font-size:14.5px}
@@ -146,16 +159,22 @@ footer.page{margin-top:22px;text-align:center;color:var(--muted);font-size:12.5p
       <option value="media">Relevância média</option>
       <option value="baixa">Relevância baixa</option>
     </select>
+    <select id="qualityFilter" aria-label="Filtrar por qualidade">
+      <option value="">Todas as qualidades</option>
+      <option value="alta">Qualidade 85+</option>
+      <option value="media">Qualidade 70–84</option>
+      <option value="baixa">Qualidade abaixo de 70</option>
+    </select>
   </div>
 
   <main class="grid" id="cards"></main>
 
   <section class="method">
     <h2>Como ler este radar</h2>
-    <p><strong>Fato publicado</strong> é o que a fonte afirma. <strong>Inferência</strong> é leitura de mercado a partir do fato. <strong>Oportunidade potencial</strong> é hipótese comercial para investigar — não é compra confirmada nem licitação aberta. Cada cartão traz a fonte original para conferência. LinkedIn é consultado apenas em publicações públicas acessíveis. Os estados visto, salvo e acompanhando ficam somente neste navegador.</p>
+    <p><strong>Fato publicado</strong> é o que a fonte afirma. <strong>Inferência</strong> é leitura de mercado a partir do fato. <strong>Oportunidade potencial</strong> é hipótese comercial para investigar — não é compra confirmada nem licitação aberta. Cada cartão traz a fonte original para conferência. LinkedIn é consultado apenas em publicações públicas acessíveis. Sinais com qualidade abaixo de 70 ficam na aba Revisão, fora do Resumo executivo, até aprovação. Os estados visto, salvo, acompanhando e as decisões de revisão ficam somente neste navegador.</p>
   </section>
 
-  <footer class="page">Inteligência de Mercado Feeltech · Protótipo estático · Informações públicas com fonte e data</footer>
+  <footer class="page">Inteligência de Mercado Feeltech · Informações públicas com fonte e data</footer>
 </div>
 
 <script>
@@ -344,7 +363,7 @@ const FALLBACK_DATA = {
 };
 let SIGNALS = FALLBACK_DATA.signals;
 
-const CATEGORIES = ["Todas","Oportunidades","Concorrentes","Clientes e setor","Mercado","Alertas"];
+const CATEGORIES = ["Todas","Oportunidades","Concorrentes","Clientes e setor","Mercado","Alertas","Revisão"];
 let activeCategory = "Todas";
 const stateKey = "feeltech-radar-state-v1";
 let cardState = {};
@@ -352,6 +371,36 @@ try { cardState = JSON.parse(localStorage.getItem(stateKey) || "{}"); } catch(e)
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+// Qualidade do sinal: relevância (40) + credibilidade da fonte (40) + frescor (20)
+function qualityOf(s){
+  const relevancePts = {alta:40, media:28, baixa:18}[s.relevance] ?? 18;
+  const conf = String(s.confidence || "").toLowerCase();
+  const sourcePts = conf.includes("média-alta") || conf.includes("media-alta") ? 34
+    : conf.includes("alta") ? 40
+    : conf.includes("média") || conf.includes("media") ? 26 : 16;
+  const m = String(s.date || "").match(/(\d{2})\/(\d{2})\/(\d{4})/);
+  let freshPts = 6, freshLabel = "sem data clara";
+  if (m){
+    const age = Math.max(0, Math.floor((Date.now() - new Date(+m[3], +m[2]-1, +m[1]).getTime()) / 86400000));
+    freshPts = age <= 14 ? 20 : age <= 30 ? 16 : age <= 60 ? 12 : age <= 120 ? 8 : 6;
+    freshLabel = age === 0 ? "hoje" : `há ${age} dia${age === 1 ? "" : "s"}`;
+  }
+  return {score: relevancePts + sourcePts + freshPts, relevancePts, sourcePts, freshPts, freshLabel};
+}
+function reviewStatus(s){
+  const decision = (cardState[s.id] || {}).review;
+  if (decision === "discarded") return "discarded";
+  if (decision === "approved") return "released";
+  return qualityOf(s).score < 70 ? "pending" : "released";
+}
+function reviewReason(s){
+  const q = qualityOf(s), reasons = [];
+  if (s.relevance === "baixa") reasons.push("relevância baixa para a Feeltech");
+  if (q.sourcePts <= 26) reasons.push("credibilidade da fonte limitada");
+  if (q.freshPts <= 8) reasons.push(q.freshLabel === "sem data clara" ? "fonte sem data clara" : "sinal pouco recente");
+  return reasons.length ? reasons.join("; ") : "nota abaixo do corte de 70";
+}
 
 // Tema: claro por padrão, preferência guardada
 const themeKey = "feeltech-radar-theme";
@@ -373,10 +422,11 @@ const tabsEl = $("tabs");
 CATEGORIES.forEach(cat => {
   const b = document.createElement("button");
   b.className = "tab" + (cat === activeCategory ? " active" : "");
+  b.dataset.category = cat;
   b.textContent = cat;
   b.addEventListener("click", () => {
     activeCategory = cat;
-    tabsEl.querySelectorAll(".tab").forEach(x => x.classList.toggle("active", x.textContent === cat));
+    tabsEl.querySelectorAll(".tab").forEach(x => x.classList.toggle("active", x.dataset.category === cat));
     render();
   });
   tabsEl.appendChild(b);
@@ -398,9 +448,9 @@ function formatUpdatedAt(value){
 }
 
 function renderSummary(data){
-  const items = Array.isArray(data.executiveSummary) && data.executiveSummary.length
-    ? data.executiveSummary.slice(0,3)
-    : SIGNALS.slice(0,3).map(s => ({title:s.title, text:s.summary}));
+  const released = SIGNALS.filter(s => reviewStatus(s) === "released")
+    .sort((a,b) => qualityOf(b).score - qualityOf(a).score);
+  const items = released.slice(0,3).map(s => ({title:s.title, text:s.summary}));
   $("summaryGrid").innerHTML = items.map(item => `<article class="summary-item">
         <h3>${esc(item.title)}</h3>
         <p>${esc(item.text)}</p>
@@ -410,23 +460,42 @@ function renderSummary(data){
 
 // Contadores
 function counters(){
-  const opp = SIGNALS.filter(s => s.category === "Oportunidades").length;
-  const comp = SIGNALS.filter(s => s.category === "Concorrentes").length;
-  const alerts = SIGNALS.filter(s => s.alert).length;
+  const released = SIGNALS.filter(s => reviewStatus(s) === "released");
+  const pending = SIGNALS.filter(s => reviewStatus(s) === "pending").length;
+  const opp = released.filter(s => s.category === "Oportunidades").length;
+  const comp = released.filter(s => s.category === "Concorrentes").length;
+  const alerts = released.filter(s => s.alert).length;
+  const avg = released.length ? Math.round(released.reduce((sum,s) => sum + qualityOf(s).score, 0) / released.length) : 0;
   $("counters").innerHTML =
-    `<span><strong>${SIGNALS.length}</strong> sinais verificados</span>` +
+    `<span><strong>${released.length}</strong> sinais liberados</span>` +
+    `<span><strong>${avg}</strong> qualidade média</span>` +
     `<span><strong>${opp}</strong> oportunidades</span>` +
     `<span><strong>${comp}</strong> movimentos de concorrentes</span>` +
-    `<span><strong>${alerts}</strong> alertas</span>`;
+    `<span><strong>${alerts}</strong> alertas</span>` +
+    `<span><strong>${pending}</strong> aguardando revisão</span>`;
+  tabsEl.querySelectorAll(".tab").forEach(tab => {
+    if (tab.dataset.category === "Revisão") tab.textContent = pending ? `Revisão (${pending})` : "Revisão";
+  });
 }
 
 function matches(s){
-  if (activeCategory === "Alertas" && !s.alert) return false;
-  if (activeCategory !== "Todas" && activeCategory !== "Alertas" && s.category !== activeCategory) return false;
+  const status = reviewStatus(s);
+  if (activeCategory === "Revisão"){
+    if (status === "released") return false;
+  } else {
+    if (status !== "released") return false;
+    if (activeCategory === "Alertas" && !s.alert) return false;
+    if (activeCategory !== "Todas" && activeCategory !== "Alertas" && s.category !== activeCategory) return false;
+  }
   const company = $("companyFilter").value;
   if (company && s.company !== company) return false;
   const rel = $("relevanceFilter").value;
   if (rel && s.relevance !== rel) return false;
+  const quality = $("qualityFilter").value;
+  const score = qualityOf(s).score;
+  if (quality === "alta" && score < 85) return false;
+  if (quality === "media" && (score < 70 || score > 84)) return false;
+  if (quality === "baixa" && score >= 70) return false;
   const q = $("search").value.trim().toLowerCase();
   if (q){
     const hay = [s.title,s.company,s.location,s.summary,s.why,s.category,...(Array.isArray(s.products) ? s.products : [])].join(" ").toLowerCase();
@@ -445,6 +514,15 @@ const STATE_BTNS = [["visto","Visto"],["salvo","Salvar"],["seguindo","Acompanhar
 
 function cardHTML(s){
   const st = cardState[s.id] || {};
+  const q = qualityOf(s);
+  const status = reviewStatus(s);
+  const reviewControls = status === "pending"
+    ? `<div class="review-reason"><strong>Aguardando revisão:</strong> ${esc(reviewReason(s))}.</div>
+       <div class="review-btns"><button class="review-btn approve" data-review="approved" data-id="${s.id}" type="button">Aprovar e liberar</button><button class="review-btn" data-review="discarded" data-id="${s.id}" type="button">Descartar</button></div>`
+    : status === "discarded"
+    ? `<div class="review-reason"><strong>Descartado na revisão.</strong> O sinal não foi apagado.</div>
+       <div class="review-btns"><button class="review-btn" data-review="restore" data-id="${s.id}" type="button">Restaurar para revisão</button></div>`
+    : "";
   const btns = STATE_BTNS.map(([key,label]) =>
     `<button class="state-btn${st[key] ? " on" : ""}" data-id="${s.id}" data-key="${key}" type="button" aria-label="${label}">${STATE_ICONS[key]}<span>${label}</span></button>`).join("");
   const source2 = s.source2Url ? ` · <a href="${esc(s.source2Url)}" target="_blank" rel="noopener noreferrer">${esc(s.source2Name)}</a>` : "";
@@ -454,9 +532,17 @@ function cardHTML(s){
       <span class="badge ${s.relevance}">${REL_LABEL[s.relevance]}</span>
       <span class="badge estado">${esc(s.state)}</span>
       ${s.alert ? '<span class="badge alta">Alerta</span>' : ""}
+      ${status === "pending" ? '<span class="badge review">Aguardando revisão</span>' : ""}
+      ${status === "discarded" ? '<span class="badge review">Descartado</span>' : ""}
     </div>
     <h3>${esc(s.title)}</h3>
     <div class="facts"><span><strong>${esc(s.company)}</strong></span><span>${esc(s.location)}</span><span>${esc(s.date)}</span><span>Confiança: ${esc(s.confidence)}</span></div>
+    <div class="quality">
+      <div class="quality-head"><span>Qualidade do sinal</span><strong>${q.score}/100</strong></div>
+      <div class="quality-bar"><div class="quality-fill${q.score < 70 ? " low" : ""}" style="width:${q.score}%"></div></div>
+      <div class="quality-parts">Relevância ${q.relevancePts}/40 · Fonte ${q.sourcePts}/40 · Frescor ${q.freshPts}/20 (${esc(q.freshLabel)})</div>
+    </div>
+    ${reviewControls}
     <p>${esc(s.summary)}</p>
     <div class="why"><strong>Por que interessa à Feeltech:</strong> ${esc(s.why)}</div>
     <div class="products">${(Array.isArray(s.products) ? s.products : []).map(p => `<span>${esc(p)}</span>`).join("")}</div>
@@ -471,6 +557,18 @@ function render(){
   const list = SIGNALS.filter(matches);
   $("cards").innerHTML = list.length ? list.map(cardHTML).join("") :
     '<div class="empty">Nenhum sinal encontrado com esses filtros. Ajuste a busca ou escolha outra seção.</div>';
+  document.querySelectorAll("[data-review]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const {id, review} = btn.dataset;
+      cardState[id] = cardState[id] || {};
+      if (review === "restore") delete cardState[id].review;
+      else cardState[id].review = review;
+      localStorage.setItem(stateKey, JSON.stringify(cardState));
+      renderSummary({});
+      counters();
+      render();
+    });
+  });
   document.querySelectorAll(".state-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       const {id, key} = btn.dataset;
@@ -482,7 +580,7 @@ function render(){
   });
 }
 
-["search","companyFilter","relevanceFilter"].forEach(id =>
+["search","companyFilter","relevanceFilter","qualityFilter"].forEach(id =>
   $(id).addEventListener("input", render));
 
 async function loadSignals(){

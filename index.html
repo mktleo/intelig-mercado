@@ -78,8 +78,9 @@ nav.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
 .card footer{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:6px}
 .source{font-weight:700;font-size:14px}
 .state-btns{margin-left:auto;display:flex;gap:6px}
-.state-btn{border:1px solid var(--border);background:transparent;color:var(--muted);
+.state-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:transparent;color:var(--muted);
   padding:6px 11px;border-radius:999px;cursor:pointer;font-size:12.5px;font-weight:600}
+.state-btn svg{width:15px;height:15px;flex:0 0 auto}
 .state-btn:hover{border-color:var(--cyan);color:var(--cyan)}
 .state-btn.on{background:var(--cyan);border-color:var(--cyan);color:#fff}
 html[data-theme="dark"] .state-btn.on{color:#04222e}
@@ -116,6 +117,7 @@ footer.page{margin-top:22px;text-align:center;color:var(--muted);font-size:12.5p
   </div>
 
   <section class="summary" aria-label="Resumo executivo">
+    <h2>Resumo executivo</h2>
     <div class="summary-grid" id="summaryGrid">
       <article class="summary-item">
         <h3>Cedro planeja transportador de correia de ~20 km em Mariana (MG)</h3>
@@ -434,12 +436,17 @@ function matches(s){
 }
 
 const REL_LABEL = {alta:"Relevância alta", media:"Relevância média", baixa:"Relevância baixa"};
+const STATE_ICONS = {
+  visto:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="3"/></svg>',
+  salvo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12V21l-6-4-6 4Z"/></svg>',
+  seguindo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/><path d="M12 1.8v4M12 18.2v4M1.8 12h4M18.2 12h4"/></svg>'
+};
 const STATE_BTNS = [["visto","Visto"],["salvo","Salvar"],["seguindo","Acompanhar"]];
 
 function cardHTML(s){
   const st = cardState[s.id] || {};
   const btns = STATE_BTNS.map(([key,label]) =>
-    `<button class="state-btn${st[key] ? " on" : ""}" data-id="${s.id}" data-key="${key}" type="button">${label}</button>`).join("");
+    `<button class="state-btn${st[key] ? " on" : ""}" data-id="${s.id}" data-key="${key}" type="button" aria-label="${label}">${STATE_ICONS[key]}<span>${label}</span></button>`).join("");
   const source2 = s.source2Url ? ` · <a href="${esc(s.source2Url)}" target="_blank" rel="noopener noreferrer">${esc(s.source2Name)}</a>` : "";
   return `<article class="card${s.alert ? " alert" : ""}">
     <div class="badges">

@@ -1,0 +1,69 @@
+name: Atualizar sinais e publicar no GitHub Pages
+
+on:
+  workflow_dispatch:
+  schedule:
+    # 11:00 UTC = 08:00 em America/Sao_Paulo (UTC-3), de segunda a sexta.
+    - cron: "0 11 * * 1-5"
+
+# Sem gatilho em push: o commit feito pelo bot não dispara este workflow
+# novamente, evitando loop de atualização/publicação.
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  update-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Atualizar sinais a partir de fontes públicas
+        run: python scripts/update_signals.py --verbose
+
+      - name: Commitar dados apenas se houver mudança
+        run: |
+          if git diff --quiet -- data/signals.json; then
+            echo "data/signals.json sem mudanças; nenhum commit será criado."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/signals.json
+            git commit -m "chore: atualizar sinais do radar [skip ci]"
+            git push
+          fi
+
+      - name: Preparar arquivos públicos do site
+        run: |
+          rm -rf _site
+          mkdir -p _site/data
+          cp index.html _site/
+          cp data/signals.json _site/data/
+          touch _site/.nojekyll
+
+      - name: Configurar GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Enviar artefato do Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Publicar no GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

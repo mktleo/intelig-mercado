@@ -1,0 +1,394 @@
+{
+  "description": "Fontes públicas RSS/Atom e regras transparentes de classificação. Edite consultas, termos e limites sem alterar o script.",
+  "limits": {
+    "maxNewPerRun": 8,
+    "maxTotalSignals": 80,
+    "timeoutSeconds": 20,
+    "lookbackDays": 180,
+    "minScore": 8,
+    "maxSummaryChars": 650,
+    "requestDelaySeconds": 3,
+    "missingStrongTermPenalty": 4
+  },
+  "userAgent": "InteligenciaMercadoFeeltech/1.0 (+https://github.com/)",
+  "sources": [
+    {
+      "id": "mineracao-investimentos-brasil",
+      "name": "Google Notícias — mineração e investimentos no Brasil",
+      "url": "https://news.google.com/rss/search?q=minera%C3%A7%C3%A3o+Brasil+investimento+expans%C3%A3o+when%3A180d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "enabled": true,
+      "confidence": "baixa",
+      "defaultCategory": "Mercado",
+      "terms": [
+        "mineração",
+        "investimento",
+        "expansão",
+        "planta",
+        "transportador",
+        "correia"
+      ]
+    },
+    {
+      "id": "correias-transportadoras-brasil",
+      "name": "Google Notícias — correias transportadoras no Brasil",
+      "url": "https://news.google.com/rss/search?q=%22correia+transportadora%22+Brasil+when%3A180d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "enabled": true,
+      "confidence": "baixa",
+      "defaultCategory": "Mercado",
+      "terms": [
+        "correia transportadora",
+        "correias transportadoras",
+        "raspador",
+        "alinhador",
+        "roletes"
+      ]
+    },
+    {
+      "id": "vale-projetos",
+      "name": "Google Notícias — Vale, projetos e expansão",
+      "url": "https://news.google.com/rss/search?q=Vale+minera%C3%A7%C3%A3o+investimento+expans%C3%A3o+projeto+when%3A180d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "enabled": true,
+      "confidence": "baixa",
+      "defaultCategory": "Clientes e setor",
+      "companyHint": "Vale",
+      "terms": [
+        "vale",
+        "expansão",
+        "investimento",
+        "projeto",
+        "mineração"
+      ]
+    },
+    {
+      "id": "cedro-mariana",
+      "name": "Google Notícias — Cedro Mineração e Mariana",
+      "url": "https://news.google.com/rss/search?q=%22Cedro+Minera%C3%A7%C3%A3o%22+Mariana+when%3A180d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "enabled": true,
+      "confidence": "baixa",
+      "defaultCategory": "Oportunidades",
+      "companyHint": "Cedro Mineração",
+      "terms": [
+        "cedro",
+        "mariana",
+        "transportador",
+        "correia",
+        "expansão"
+      ]
+    },
+    {
+      "id": "martin-engineering-brasil",
+      "name": "Google Notícias — Martin Engineering Brasil",
+      "url": "https://news.google.com/rss/search?q=%22Martin+Engineering%22+Brasil+when%3A180d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "enabled": true,
+      "confidence": "media",
+      "defaultCategory": "Concorrentes",
+      "companyHint": "Martin Engineering Brasil",
+      "terms": [
+        "martin engineering",
+        "raspadores",
+        "correia transportadora"
+      ]
+    },
+    {
+      "id": "flexco-lancamentos",
+      "name": "Google Notícias — Flexco e alinhamento de correias",
+      "url": "https://news.google.com/rss/search?q=Flexco+correia+transportadora+when%3A180d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "enabled": true,
+      "confidence": "media",
+      "defaultCategory": "Concorrentes",
+      "companyHint": "Flexco",
+      "terms": [
+        "flexco",
+        "alinhador",
+        "correia transportadora",
+        "lançamento"
+      ]
+    },
+    {
+      "id": "licitacoes-pncp-componentes",
+      "name": "Google Notícias — licitações e PNCP",
+      "url": "https://news.google.com/rss/search?q=licita%C3%A7%C3%A3o+raspador+%22correia+transportadora%22+when%3A180d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "enabled": true,
+      "confidence": "baixa",
+      "defaultCategory": "Oportunidades",
+      "terms": [
+        "licitação",
+        "pncp",
+        "pregão",
+        "raspador",
+        "roletes",
+        "cavaletes"
+      ]
+    },
+    {
+      "id": "concorrentes-fabricantes",
+      "name": "Google Notícias — concorrentes e fabricantes",
+      "url": "https://news.google.com/rss/search?q=%28Tega+OR+Flexco+OR+%22Martin+Engineering%22%29+%22correias+transportadoras%22+when%3A180d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "enabled": true,
+      "confidence": "baixa",
+      "defaultCategory": "Concorrentes",
+      "terms": [
+        "tega",
+        "flexco",
+        "martin engineering",
+        "equipamentos",
+        "correias transportadoras",
+        "lançamento"
+      ]
+    }
+  ],
+  "requiredAnyTerms": [
+    "correia transportadora",
+    "correias transportadoras",
+    "transportador de correia",
+    "raspador",
+    "raspadores",
+    "alinhador",
+    "alinhadores",
+    "roletes",
+    "cavaletes",
+    "mineração",
+    "mineradora",
+    "vale",
+    "cedro",
+    "martin engineering",
+    "flexco",
+    "tega",
+    "pncp"
+  ],
+  "excludeTerms": [
+    "futebol",
+    "celebridade",
+    "horóscopo",
+    "receita culinária",
+    "férias coletivas",
+    "dividendos",
+    "horóscopo"
+  ],
+  "categoryRules": {
+    "Oportunidades": [
+      "licitação",
+      "pregão",
+      "pncp",
+      "edital",
+      "transportador de longa distância",
+      "tcld",
+      "nova planta",
+      "expansão da mina",
+      "expansão de mina",
+      "ampliação da planta",
+      "contratos para expansão",
+      "projeto de expansão",
+      "nova correia",
+      "novo transportador"
+    ],
+    "Concorrentes": [
+      "martin engineering",
+      "flexco",
+      "tega",
+      "lançamento",
+      "novo produto",
+      "case",
+      "eficiência de limpeza"
+    ],
+    "Clientes e setor": [
+      "vale",
+      "cedro",
+      "samarco",
+      "csn mineração",
+      "gerdau",
+      "usiminas",
+      "anglo american",
+      "nexa",
+      "manutenção",
+      "parada programada"
+    ],
+    "Mercado": [
+      "mineração",
+      "minério",
+      "investimento",
+      "produção",
+      "exportação",
+      "mercado",
+      "preço",
+      "demanda"
+    ]
+  },
+  "relevanceRules": {
+    "alta": [
+      "transportador de longa distância",
+      "tcld",
+      "correia transportadora",
+      "correias transportadoras",
+      "raspador",
+      "raspadores",
+      "licitação",
+      "pregão",
+      "nova planta",
+      "expansão da mina",
+      "expansão de mina"
+    ],
+    "media": [
+      "mineração",
+      "manutenção",
+      "alinhador",
+      "roletes",
+      "cavaletes",
+      "modernização",
+      "projeto"
+    ],
+    "baixa": [
+      "mercado",
+      "preço",
+      "exportação",
+      "produção"
+    ]
+  },
+  "alertTerms": [
+    "licitação",
+    "pregão",
+    "edital",
+    "prazo",
+    "transportador de longa distância",
+    "tcld",
+    "lançamento",
+    "parada programada",
+    "expansão da mina",
+    "expansão de mina",
+    "nova planta"
+  ],
+  "companyRules": {
+    "Vale": [
+      "vale"
+    ],
+    "Cedro Mineração": [
+      "cedro mineração",
+      "cedro"
+    ],
+    "Martin Engineering Brasil": [
+      "martin engineering"
+    ],
+    "Flexco": [
+      "flexco"
+    ],
+    "Tega Industries": [
+      "tega"
+    ],
+    "Samarco": [
+      "samarco"
+    ],
+    "CSN Mineração": [
+      "csn mineração"
+    ],
+    "Gerdau": [
+      "gerdau"
+    ],
+    "Usiminas": [
+      "usiminas"
+    ],
+    "Anglo American": [
+      "anglo american"
+    ],
+    "Nexa Resources": [
+      "nexa"
+    ]
+  },
+  "locationRules": {
+    "Mariana, MG": [
+      "mariana"
+    ],
+    "Carajás, PA": [
+      "carajás"
+    ],
+    "Pará": [
+      "pará"
+    ],
+    "Minas Gerais": [
+      "minas gerais",
+      "minério de ferro em mg"
+    ],
+    "Brasil": [
+      "brasil"
+    ]
+  },
+  "productRules": {
+    "Raspadores": [
+      "raspador",
+      "raspadores",
+      "limpeza de correia"
+    ],
+    "Alinhadores": [
+      "alinhador",
+      "alinhadores",
+      "desalinhamento"
+    ],
+    "Roletes e cavaletes": [
+      "roletes",
+      "cavaletes",
+      "rolos transportadores"
+    ],
+    "Chutes e chapas de desgaste": [
+      "chute",
+      "chutes",
+      "chapa de desgaste",
+      "chapas de desgaste"
+    ],
+    "Mesas de impacto": [
+      "mesa de impacto",
+      "mesas de impacto",
+      "barra de impacto"
+    ],
+    "Guias laterais": [
+      "guia lateral",
+      "guias laterais"
+    ],
+    "Equipamentos para correias transportadoras": [
+      "correia transportadora",
+      "correias transportadoras",
+      "transportador de correia"
+    ]
+  },
+  "negativeTerms": [
+    "ações",
+    "vale3",
+    "bolsa",
+    "dividendos",
+    "ebitda",
+    "lucro líquido",
+    "receita líquida",
+    "empregos",
+    "arrecadação",
+    "férias coletivas",
+    "suspende produção",
+    "suspensão da produção",
+    "preço das ações",
+    "recomendação de investimento",
+    "panda bonds",
+    "vagas",
+    "milhões de empregos",
+    "oportunidade histórica",
+    "descarbonização",
+    "benefícios ambientais"
+  ],
+  "strongTerms": [
+    "correia transportadora",
+    "correias transportadoras",
+    "transportador de correia",
+    "transportador",
+    "raspador",
+    "raspadores",
+    "alinhador",
+    "alinhadores",
+    "roletes",
+    "cavaletes",
+    "licitação",
+    "pregão",
+    "expansão da mina",
+    "expansão de mina",
+    "nova planta",
+    "modernização",
+    "manutenção",
+    "lançamento",
+    "projeto"
+  ]
+}

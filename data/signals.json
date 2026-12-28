@@ -1,0 +1,183 @@
+{
+  "updatedAt": "2026-12-28",
+  "generatedBy": "curadoria manual verificada",
+  "executiveSummary": [
+    {
+      "title": "Cedro planeja transportador de correia de ~20 km em Mariana (MG)",
+      "text": "Projeto com correia de 1.200 mm, 1.800–2.000 t/h e 4 m/s. Oportunidade potencial para investigar fornecedores de engenharia, montagem e componentes."
+    },
+    {
+      "title": "Vale detalha expansões no Pará e modernizações em Minas Gerais",
+      "text": "Serra Sul +20, Serra Norte e Serra Leste avançam; Brucutu, Timbopeba, Itabira e Vargem Grande entram em modernização."
+    },
+    {
+      "title": "Martin divulga 99,7% de eficiência de limpeza em bauxita",
+      "text": "Case EcoSafe no Pará com payback estimado de 3,3 meses. Concorrente reforçando prova de desempenho e replicação."
+    }
+  ],
+  "signals": [
+    {
+      "id": "cedro-tcld-mariana",
+      "category": "Oportunidades",
+      "alert": true,
+      "relevance": "alta",
+      "confidence": "Média-alta",
+      "state": "Oportunidade potencial",
+      "title": "Cedro planeja transportador de correia de longa distância de ~20 km em Mariana",
+      "company": "Cedro Mineração",
+      "location": "Mariana, MG",
+      "date": "10/07/2026 · publicação da empresa em 03/12/2026",
+      "summary": "A expansão da mina de Mariana inclui um Transportador de Correia de Longa Distância (TCLD) de aproximadamente 20 km, com investimento estimado em R$ 700 milhões dentro do projeto de expansão, capacidade de 1.800–2.000 t/h, velocidade de 4 m/s e correia de 1.200 mm. A implantação é estimada em cerca de 36 meses após a licença. Na fonte principal, a Licença de Instalação ainda constava como aguardada, e os valores totais do projeto divergem entre fontes.",
+      "why": "Um transportador desse porte tende a demandar raspadores, alinhadores, roletes, cavaletes, chutes, chapas de desgaste e sistemas de transferência — núcleo do portfólio Feeltech. Vale investigar quem fará engenharia, fornecimento e montagem.",
+      "products": [
+        "Raspadores",
+        "Alinhadores",
+        "Roletes e cavaletes",
+        "Chutes e chapas de desgaste",
+        "Transferência"
+      ],
+      "sourceName": "Revista Minérios",
+      "sourceUrl": "https://revistaminerios.com.br/cedro-mineracao-transportador-correia-20-km-mariana/",
+      "source2Name": "Publicação da Cedro no LinkedIn",
+      "source2Url": "https://www.linkedin.com/posts/cedro-participa-es_cedro-na-forbes-r-35-bilh%C3%B5es-em-mariana-activity-7534315968546627584-acyI",
+      "origin": "manual_verificado",
+      "reviewRecommended": false
+    },
+    {
+      "id": "vale-expansoes-2030",
+      "category": "Oportunidades",
+      "alert": false,
+      "relevance": "alta",
+      "confidence": "Alta",
+      "state": "Oportunidade potencial",
+      "title": "Vale detalha expansões no Sistema Norte e modernizações no Sudeste",
+      "company": "Vale",
+      "location": "Pará e Minas Gerais",
+      "date": "01/12/2026",
+      "summary": "No Vale Day 2026, a companhia apresentou a expansão do Sistema Norte: Serra Norte de cerca de 64 para 70 Mt até 2030, Serra Leste de 8 para 10 Mt até 2029 e Serra Sul +20 com triturador compacto até 100 Mt/ano em 2029. No Sudeste, o foco é qualidade e modernização de unidades como Brucutu, Timbopeba, Itabira e Vargem Grande.",
+      "why": "Expansão e modernização de plantas costumam gerar demanda por componentes de transportadores e por manutenção programada. Mapear cronogramas e empresas de engenharia pode antecipar oportunidades comerciais.",
+      "products": [
+        "Raspadores",
+        "Alinhadores",
+        "Mesas de impacto",
+        "Guias laterais",
+        "Chapas de desgaste"
+      ],
+      "sourceName": "Vale — comunicado oficial",
+      "sourceUrl": "https://vale.com/w/vale-day-2026-iron-ore-360-million-para",
+      "origin": "manual_verificado",
+      "reviewRecommended": false
+    },
+    {
+      "id": "martin-ecosafe-bauxita",
+      "category": "Concorrentes",
+      "alert": true,
+      "relevance": "alta",
+      "confidence": "Média-alta",
+      "state": "Fato publicado",
+      "title": "Martin Engineering divulga 99,7% de eficiência de limpeza em planta de bauxita",
+      "company": "Martin Engineering Brasil",
+      "location": "Pará",
+      "date": "18/11/2026",
+      "summary": "A Martin reportou aplicação de raspadores EcoSafe em transportador de bauxita com correia de 36 polegadas, velocidade próxima de 3,5 m/s, tambor de 800 mm e 540 t/h. Segundo a empresa, a eficiência de limpeza chegou a 99,7%, as paradas para limpeza e manutenção caíram 50% e o payback foi estimado em 3,3 meses, com replicação em oito correias e 15 oportunidades mapeadas.",
+      "why": "O concorrente está vendendo com prova quantificada de desempenho e retorno financeiro. É o padrão de argumentação que a Feeltech precisa igualar ou superar em cases, testes e materiais comerciais.",
+      "products": [
+        "Raspadores primários e secundários",
+        "Tensionamento",
+        "Cases de desempenho"
+      ],
+      "sourceName": "Martin Engineering Brasil",
+      "sourceUrl": "https://martin-engineering.com.br/sistema-de-limpeza-martin-alcanca-99-de-eficiencia-e-reduz-perdas-de-bauxita/",
+      "origin": "manual_verificado",
+      "reviewRecommended": false
+    },
+    {
+      "id": "vale-cobre-investimentos",
+      "category": "Mercado",
+      "alert": false,
+      "relevance": "media",
+      "confidence": "Alta",
+      "state": "Fato publicado",
+      "title": "Vale projeta investimentos de US$ 5,3–5,7 bilhões em 2027 e avanço do cobre",
+      "company": "Vale",
+      "location": "Carajás, PA",
+      "date": "01/12/2026",
+      "summary": "A Vale apresentou projeção de investimentos totais de US$ 5,3–5,7 bilhões em 2027, combinando minério de ferro e expansão de cobre. Em Carajás, projetos como Bacaba, com start-up esperado em 2027, fazem parte da primeira onda de crescimento do cobre.",
+      "why": "Investimento sustentado em Carajás mantém demanda por equipamentos e componentes de transporte de materiais, inclusive em operações de cobre, além do minério de ferro.",
+      "products": [
+        "Equipamentos para correias transportadoras",
+        "Componentes de desgaste"
+      ],
+      "sourceName": "Vale — comunicado oficial",
+      "sourceUrl": "https://vale.com/w/vale-day-2026-copper-iron-ore-efficiency",
+      "origin": "manual_verificado",
+      "reviewRecommended": false
+    },
+    {
+      "id": "vale-fiemg-roletes",
+      "category": "Clientes e setor",
+      "alert": false,
+      "relevance": "media",
+      "confidence": "Média",
+      "state": "Inferência",
+      "title": "Vale e FIEMG Lab buscaram soluções para troca de roletes mais eficiente",
+      "company": "Vale / FIEMG Lab",
+      "location": "Minas Gerais",
+      "date": "Inscrições até 13/05 · encerradas",
+      "summary": "O desafio de inovação aberta procurou soluções para tornar a troca de roletes de correias transportadoras mais eficiente, produtiva e segura. As inscrições já estão encerradas, portanto não é uma oportunidade aberta neste momento.",
+      "why": "Mostra uma dor operacional reconhecida pela Vale: manutenção de roletes. Pode orientar desenvolvimento, argumentação comercial e atenção a próximos desafios semelhantes.",
+      "products": [
+        "Roletes",
+        "Cavaletes e bases",
+        "Manutenção de transportadores"
+      ],
+      "sourceName": "FIEMG Lab no LinkedIn",
+      "sourceUrl": "https://www.linkedin.com/posts/fiemglab_fiemglab-vale-desafio-activity-7537155946624724992-1T-_",
+      "origin": "manual_verificado",
+      "reviewRecommended": false
+    },
+    {
+      "id": "flexco-tracker",
+      "category": "Concorrentes",
+      "alert": false,
+      "relevance": "baixa",
+      "confidence": "Alta",
+      "state": "Fato publicado",
+      "title": "Flexco lança 3-Roll Pneumatic Tracker para aplicações leves",
+      "company": "Flexco",
+      "location": "Internacional",
+      "date": "11/11/2026",
+      "summary": "A Flexco anunciou o 3-Roll Pneumatic Tracker, voltado a aplicações light-duty como alimentos e encomendas. Não é um produto de mineração pesada, mas indica movimento do concorrente em alinhamento de correias.",
+      "why": "Relevância direta baixa para o mercado da Feeltech. Vale apenas como sinal de portfólio e posicionamento do concorrente em sistemas de alinhamento.",
+      "products": [
+        "Alinhadores de correia"
+      ],
+      "sourceName": "Flexco — press release",
+      "sourceUrl": "https://www.flexco.com/EN/Press-Releases/Flexco-Introduces-the-3-Roll-Pneumatic-Tracker.htm",
+      "origin": "manual_verificado",
+      "reviewRecommended": false
+    },
+    {
+      "id": "teixeira-freitas-pregao",
+      "category": "Oportunidades",
+      "alert": true,
+      "relevance": "baixa",
+      "confidence": "Média",
+      "state": "Fato publicado",
+      "title": "Pregão em Teixeira de Freitas inclui transporte de agregados com raspador primário",
+      "company": "Município de Teixeira de Freitas",
+      "location": "Teixeira de Freitas, BA",
+      "date": "15/12/2026 · propostas até 05/01 às 08:15",
+      "summary": "O pregão eletrônico PE-201/2026 trata do fornecimento de equipamentos para unidade municipal de artefatos de concreto, incluindo sistema de transporte de agregados com cavaletes de roletes triplos e raspador primário com lâmina de poliuretano. É compra pública fora da mineração.",
+      "why": "Baixa aderência ao foco da Feeltech, mas mostra demanda pública por componentes semelhantes e pode servir como referência de especificação e preço em editais.",
+      "products": [
+        "Raspador primário",
+        "Cavaletes de roletes"
+      ],
+      "sourceName": "Licitação.pro / PNCP",
+      "sourceUrl": "https://licitacao.pro/licitacao/contratacao-de-empresa-especializada-em-fornecimento-de-teixeira-de-freitas-ba-15497788",
+      "origin": "manual_verificado",
+      "reviewRecommended": false
+    }
+  ]
+}

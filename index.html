@@ -53,7 +53,15 @@ nav.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
   border-radius:999px;cursor:pointer;font-size:14.5px;font-weight:600}
 .tab:hover{border-color:var(--cyan)}
 .tab.active{background:var(--blue);border-color:var(--blue);color:#fff}
-.controls{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;margin-bottom:18px}
+.controls{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;margin-bottom:10px}
+.date-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.date-controls select,.date-controls input{padding:10px 12px;border:1px solid var(--border);border-radius:11px;background:var(--panel);color:var(--text);font-size:14px}
+.date-controls label{font-size:13px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.clear-btn{border:1px solid var(--border);background:transparent;color:var(--muted);padding:9px 13px;border-radius:999px;cursor:pointer;font-weight:600}
+.clear-btn:hover{border-color:var(--cyan);color:var(--cyan)}
+.secondary-links{display:flex;gap:14px;margin:-4px 0 12px;font-size:13px}
+.secondary-links button{border:0;background:transparent;color:var(--muted);cursor:pointer;padding:0;font-weight:600}
+.secondary-links button:hover,.secondary-links button.active{color:var(--cyan)}
 .controls input,.controls select{width:100%;padding:11px 13px;border:1px solid var(--border);
   border-radius:11px;background:var(--panel);color:var(--text);font-size:14.5px}
 .controls input:focus,.controls select:focus{outline:2px solid var(--cyan-bright);outline-offset:1px}
@@ -69,13 +77,7 @@ nav.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
 .badge.baixa{color:var(--muted)}
 .badge.estado{background:transparent;color:var(--muted)}
 .badge.review{background:var(--amber-bg);color:var(--amber);border-color:transparent}
-.quality{background:var(--panel2);border:1px solid var(--border);border-radius:11px;padding:10px 12px}
-.quality-head{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted)}
-.quality-head strong{color:var(--cyan);font-size:15px}
-.quality-bar{height:7px;background:var(--chip);border-radius:999px;overflow:hidden;margin:7px 0}
-.quality-fill{height:100%;background:var(--cyan);border-radius:999px}
-.quality-fill.low{background:var(--amber)}
-.quality-parts{font-size:12.5px;color:var(--muted)}
+.quality-line{font-size:13px;color:var(--muted)}.quality-line strong{color:var(--cyan)}
 .review-reason{font-size:13.5px;color:var(--amber)}
 .review-btns{display:flex;flex-wrap:wrap;gap:6px}
 .review-btn{border:1px solid var(--border);background:transparent;color:var(--text);padding:6px 11px;border-radius:999px;cursor:pointer;font-size:12.5px;font-weight:700}
@@ -125,7 +127,7 @@ footer.page{margin-top:22px;text-align:center;color:var(--muted);font-size:12.5p
   </header>
 
   <div class="meta">
-    <span class="chip" id="updatedChip">Atualizado em 28/12/2026</span>
+    <span class="chip" id="updatedChip">Última atualização: 28/12/2026</span>
     <span class="chip">Fontes públicas verificadas</span>
   </div>
 
@@ -149,6 +151,7 @@ footer.page{margin-top:22px;text-align:center;color:var(--muted);font-size:12.5p
   </section>
 
   <nav class="tabs" id="tabs" aria-label="Seções"></nav>
+  <div class="secondary-links"><button type="button" data-secondary="Todos os sinais">Todos os sinais</button><button type="button" data-secondary="Revisão">Revisão</button></div>
 
   <div class="controls">
     <input id="search" type="search" placeholder="Buscar por empresa, projeto, produto ou palavra-chave…" aria-label="Buscar">
@@ -165,6 +168,14 @@ footer.page{margin-top:22px;text-align:center;color:var(--muted);font-size:12.5p
       <option value="media">Qualidade 70–84</option>
       <option value="baixa">Qualidade abaixo de 70</option>
     </select>
+  </div>
+  <div class="date-controls">
+    <select id="datePreset" aria-label="Filtrar por data">
+      <option value="">Todas as datas</option><option value="0">Hoje</option><option value="7">Últimos 7 dias</option><option value="30">Últimos 30 dias</option><option value="90">Últimos 90 dias</option><option value="365">Últimos 12 meses</option>
+    </select>
+    <label>De <input id="dateFrom" type="date"></label>
+    <label>Até <input id="dateTo" type="date"></label>
+    <button class="clear-btn" id="clearDates" type="button">Limpar datas</button>
   </div>
 
   <main class="grid" id="cards"></main>
@@ -363,8 +374,12 @@ const FALLBACK_DATA = {
 };
 let SIGNALS = FALLBACK_DATA.signals;
 
-const CATEGORIES = ["Todas","Oportunidades","Concorrentes","Clientes e setor","Mercado","Alertas","Revisão"];
-let activeCategory = "Todas";
+const CATEGORIES = ["Oportunidades","Concorrentes","Mercado","Alertas"];
+const EXTRA_SIGNALS = [
+ {id:"revista-mineracao-ed67-custos-fretes-mg",category:"Alertas",alert:true,relevance:"alta",confidence:"Média",state:"Fato publicado",title:"Custos e fretes pressionam mineradoras e provocam suspensões em Minas Gerais",company:"Cedro, CSN, Usiminas, Itaminas e JMN",location:"Minas Gerais",date:"23/12/2026",summary:"A Edição 67 da Revista Mineração & Sustentabilidade destaca que fretes, preços internacionais e despesas operacionais pressionam margens e levam mineradoras a rever produção, com casos de suspensões ou reduções em Minas Gerais afetando fornecedores e municípios.",why:"Alerta de mercado para a Feeltech: pressão de custos pode adiar compras, mas também aumenta a procura por eficiência, redução de paradas e componentes de maior durabilidade.",products:["Raspadores","Alinhadores","Roletes e cavaletes","Chapas de desgaste"],sourceName:"Revista Mineração & Sustentabilidade — Edição 67",sourceUrl:"https://revistamineracao.com.br/2026/12/23/edicao-67-impressa/",origin:"manual_verificado",reviewRecommended:false},
+ {id:"revista-mineracao-ed67-vale-xcmg",category:"Mercado",alert:false,relevance:"media",confidence:"Média",state:"Fato publicado",title:"Vale e XCMG firmam parceria para testes de equipamentos de mineração",company:"Vale / XCMG",location:"Brasil",date:"23/12/2026",summary:"Segundo a Revista Mineração & Sustentabilidade, Vale e XCMG assinaram memorando em novembro de 2026 para desenvolver e testar equipamentos de nova geração em operação real, priorizando segurança, eficiência, descarbonização e custo total de propriedade.",why:"Sinal de mercado: a Vale segue testando fornecedores e tecnologias para reduzir custo e emissões; vale acompanhar se a agenda alcança manuseio de materiais e transportadores.",products:["Equipamentos para correias transportadoras","Manutenção e eficiência"],sourceName:"Revista Mineração & Sustentabilidade — Edição 67",sourceUrl:"https://revistamineracao.com.br/2026/12/23/edicao-67-impressa/",origin:"manual_verificado",reviewRecommended:false}
+];
+let activeCategory = "Oportunidades";
 const stateKey = "feeltech-radar-state-v1";
 let cardState = {};
 try { cardState = JSON.parse(localStorage.getItem(stateKey) || "{}"); } catch(e) { cardState = {}; }
@@ -372,7 +387,7 @@ try { cardState = JSON.parse(localStorage.getItem(stateKey) || "{}"); } catch(e)
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-// Qualidade do sinal: relevância (40) + credibilidade da fonte (40) + frescor (20)
+// Qualidade do sinal: relevância (40) + credibilidade da fonte (40) + recência (20)
 function qualityOf(s){
   const relevancePts = {alta:40, media:28, baixa:18}[s.relevance] ?? 18;
   const conf = String(s.confidence || "").toLowerCase();
@@ -401,6 +416,19 @@ function reviewReason(s){
   if (q.freshPts <= 8) reasons.push(q.freshLabel === "sem data clara" ? "fonte sem data clara" : "sinal pouco recente");
   return reasons.length ? reasons.join("; ") : "nota abaixo do corte de 70";
 }
+
+function displayCategory(s){ return s.category === "Clientes e setor" ? "Mercado" : s.category; }
+function signalDate(s){
+  const m = String(s.date || "").match(/(\d{2})\/(\d{2})\/(\d{4})/);
+  if (m) return new Date(+m[3], +m[2]-1, +m[1]);
+  return s.detectedAt ? new Date(s.detectedAt) : null;
+}
+function ageLabel(s){
+  const d = signalDate(s); if (!d || isNaN(d)) return "";
+  const age = Math.max(0, Math.floor((Date.now() - d.getTime()) / 86400000));
+  return age === 0 ? " (hoje)" : ` (há ${age} dia${age === 1 ? "" : "s"})`;
+}
+function qualityBand(score){ return score >= 85 ? "Forte" : score >= 70 ? "Boa" : "Fraca"; }
 
 // Tema: claro por padrão, preferência guardada
 const themeKey = "feeltech-radar-theme";
@@ -432,6 +460,18 @@ CATEGORIES.forEach(cat => {
   tabsEl.appendChild(b);
 });
 
+document.querySelectorAll("[data-secondary]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    activeCategory = btn.dataset.secondary;
+    tabsEl.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
+    document.querySelectorAll("[data-secondary]").forEach(x => x.classList.toggle("active", x === btn));
+    render();
+  });
+});
+tabsEl.querySelectorAll(".tab").forEach(tab => tab.addEventListener("click", () => {
+  document.querySelectorAll("[data-secondary]").forEach(x => x.classList.remove("active"));
+}));
+
 // Filtro de empresas
 function refreshCompanyFilter(){
   const selected = $("companyFilter").value;
@@ -455,26 +495,30 @@ function renderSummary(data){
         <h3>${esc(item.title)}</h3>
         <p>${esc(item.text)}</p>
       </article>`).join("");
-  $("updatedChip").textContent = `Atualizado em ${formatUpdatedAt(data.updatedAt)}`;
+  $("updatedChip").textContent = `Última atualização: ${formatUpdatedAt(data.updatedAt)}`;
 }
 
 // Contadores
 function counters(){
   const released = SIGNALS.filter(s => reviewStatus(s) === "released");
   const pending = SIGNALS.filter(s => reviewStatus(s) === "pending").length;
+  const discarded = SIGNALS.filter(s => reviewStatus(s) === "discarded").length;
   const opp = released.filter(s => s.category === "Oportunidades").length;
   const comp = released.filter(s => s.category === "Concorrentes").length;
   const alerts = released.filter(s => s.alert).length;
   const avg = released.length ? Math.round(released.reduce((sum,s) => sum + qualityOf(s).score, 0) / released.length) : 0;
   $("counters").innerHTML =
-    `<span><strong>${released.length}</strong> sinais liberados</span>` +
+    `<span><strong>${SIGNALS.length}</strong> sinais no total</span>` +
+    `<span><strong>${released.length}</strong> liberados</span>` +
     `<span><strong>${avg}</strong> qualidade média</span>` +
     `<span><strong>${opp}</strong> oportunidades</span>` +
     `<span><strong>${comp}</strong> movimentos de concorrentes</span>` +
     `<span><strong>${alerts}</strong> alertas</span>` +
-    `<span><strong>${pending}</strong> aguardando revisão</span>`;
-  tabsEl.querySelectorAll(".tab").forEach(tab => {
-    if (tab.dataset.category === "Revisão") tab.textContent = pending ? `Revisão (${pending})` : "Revisão";
+    `<span><strong>${pending}</strong> em revisão</span>` +
+    `<span><strong>${discarded}</strong> descartados</span>`;
+  document.querySelectorAll("[data-secondary]").forEach(btn => {
+    if (btn.dataset.secondary === "Revisão") btn.textContent = pending ? `Revisão (${pending})` : "Revisão";
+    if (btn.dataset.secondary === "Todos os sinais") btn.textContent = `Todos os sinais (${SIGNALS.length})`;
   });
 }
 
@@ -482,10 +526,20 @@ function matches(s){
   const status = reviewStatus(s);
   if (activeCategory === "Revisão"){
     if (status === "released") return false;
+  } else if (activeCategory === "Todos os sinais"){
+    // mostra liberados, em revisão e descartados
   } else {
     if (status !== "released") return false;
     if (activeCategory === "Alertas" && !s.alert) return false;
-    if (activeCategory !== "Todas" && activeCategory !== "Alertas" && s.category !== activeCategory) return false;
+    if (activeCategory !== "Alertas" && displayCategory(s) !== activeCategory) return false;
+  }
+  const from = $("dateFrom").value ? new Date($("dateFrom").value + "T00:00:00") : null;
+  const to = $("dateTo").value ? new Date($("dateTo").value + "T23:59:59") : null;
+  if (from || to){
+    const d = signalDate(s);
+    if (!d || isNaN(d)) return false;
+    if (from && d < from) return false;
+    if (to && d > to) return false;
   }
   const company = $("companyFilter").value;
   if (company && s.company !== company) return false;
@@ -518,17 +572,18 @@ function cardHTML(s){
   const status = reviewStatus(s);
   const reviewControls = status === "pending"
     ? `<div class="review-reason"><strong>Aguardando revisão:</strong> ${esc(reviewReason(s))}.</div>
-       <div class="review-btns"><button class="review-btn approve" data-review="approved" data-id="${s.id}" type="button">Aprovar e liberar</button><button class="review-btn" data-review="discarded" data-id="${s.id}" type="button">Descartar</button></div>`
+       <div class="review-btns"><button class="review-btn approve" data-review="approved" data-id="${s.id}" type="button">Aprovar e liberar</button><button class="review-btn" data-review="discarded" data-id="${s.id}" type="button">✕ Descartar</button></div>`
     : status === "discarded"
     ? `<div class="review-reason"><strong>Descartado na revisão.</strong> O sinal não foi apagado.</div>
        <div class="review-btns"><button class="review-btn" data-review="restore" data-id="${s.id}" type="button">Restaurar para revisão</button></div>`
     : "";
   const btns = STATE_BTNS.map(([key,label]) =>
-    `<button class="state-btn${st[key] ? " on" : ""}" data-id="${s.id}" data-key="${key}" type="button" aria-label="${label}">${STATE_ICONS[key]}<span>${label}</span></button>`).join("");
+    `<button class="state-btn${st[key] ? " on" : ""}" data-id="${s.id}" data-key="${key}" type="button" aria-label="${label}">${STATE_ICONS[key]}<span>${label}</span></button>`).join("") +
+    (status === "released" ? `<button class="state-btn" data-review="discarded" data-id="${s.id}" type="button" aria-label="Descartar">✕<span>Descartar</span></button>` : "");
   const source2 = s.source2Url ? ` · <a href="${esc(s.source2Url)}" target="_blank" rel="noopener noreferrer">${esc(s.source2Name)}</a>` : "";
   return `<article class="card${s.alert ? " alert" : ""}">
     <div class="badges">
-      <span class="badge">${esc(s.category)}</span>
+      <span class="badge">${esc(displayCategory(s))}</span>
       <span class="badge ${s.relevance}">${REL_LABEL[s.relevance]}</span>
       <span class="badge estado">${esc(s.state)}</span>
       ${s.alert ? '<span class="badge alta">Alerta</span>' : ""}
@@ -536,12 +591,8 @@ function cardHTML(s){
       ${status === "discarded" ? '<span class="badge review">Descartado</span>' : ""}
     </div>
     <h3>${esc(s.title)}</h3>
-    <div class="facts"><span><strong>${esc(s.company)}</strong></span><span>${esc(s.location)}</span><span>${esc(s.date)}</span><span>Confiança: ${esc(s.confidence)}</span></div>
-    <div class="quality">
-      <div class="quality-head"><span>Qualidade do sinal</span><strong>${q.score}/100</strong></div>
-      <div class="quality-bar"><div class="quality-fill${q.score < 70 ? " low" : ""}" style="width:${q.score}%"></div></div>
-      <div class="quality-parts">Relevância ${q.relevancePts}/40 · Fonte ${q.sourcePts}/40 · Frescor ${q.freshPts}/20 (${esc(q.freshLabel)})</div>
-    </div>
+    <div class="facts"><span><strong>${esc(s.company)}</strong></span><span>${esc(s.location)}</span><span>${esc(s.date)}${ageLabel(s)}</span><span>Confiança: ${esc(s.confidence)}</span></div>
+    <div class="quality-line">Qualidade <strong>${q.score}/100 · ${qualityBand(q.score)}</strong></div>
     ${reviewControls}
     <p>${esc(s.summary)}</p>
     <div class="why"><strong>Por que interessa à Feeltech:</strong> ${esc(s.why)}</div>
@@ -554,7 +605,9 @@ function cardHTML(s){
 }
 
 function render(){
-  const list = SIGNALS.filter(matches);
+  const list = SIGNALS.filter(matches).sort((a,b) =>
+    Number(!!(cardState[b.id] || {}).seguindo) - Number(!!(cardState[a.id] || {}).seguindo) ||
+    qualityOf(b).score - qualityOf(a).score);
   $("cards").innerHTML = list.length ? list.map(cardHTML).join("") :
     '<div class="empty">Nenhum sinal encontrado com esses filtros. Ajuste a busca ou escolha outra seção.</div>';
   document.querySelectorAll("[data-review]").forEach(btn => {
@@ -580,8 +633,21 @@ function render(){
   });
 }
 
-["search","companyFilter","relevanceFilter","qualityFilter"].forEach(id =>
+["search","companyFilter","relevanceFilter","qualityFilter","dateFrom","dateTo"].forEach(id =>
   $(id).addEventListener("input", render));
+$("datePreset").addEventListener("change", () => {
+  const v = $("datePreset").value;
+  if (v === ""){ $("dateFrom").value = ""; $("dateTo").value = ""; }
+  else {
+    const to = new Date(); const from = new Date(); from.setDate(to.getDate() - Number(v));
+    $("dateFrom").value = from.toISOString().slice(0,10);
+    $("dateTo").value = to.toISOString().slice(0,10);
+  }
+  render();
+});
+$("clearDates").addEventListener("click", () => {
+  $("datePreset").value = ""; $("dateFrom").value = ""; $("dateTo").value = ""; render();
+});
 
 async function loadSignals(){
   let data = FALLBACK_DATA;
@@ -597,7 +663,9 @@ async function loadSignals(){
       console.warn("Não foi possível carregar data/signals.json; usando dados embutidos.", error);
     }
   }
-  SIGNALS = data.signals;
+  const byId = new Map((data.signals || []).map(s => [s.id, s]));
+  EXTRA_SIGNALS.forEach(s => { if (!byId.has(s.id)) byId.set(s.id, s); });
+  SIGNALS = [...byId.values()];
   renderSummary(data);
   refreshCompanyFilter();
   counters();

@@ -1,21 +1,175 @@
 {
   "updatedAt": "2026-12-28",
-  "generatedBy": "curadoria manual verificada",
+  "generatedBy": "curadoria manual + automação RSS por regras",
   "executiveSummary": [
     {
-      "title": "Cedro planeja transportador de correia de ~20 km em Mariana (MG)",
-      "text": "Projeto com correia de 1.200 mm, 1.800–2.000 t/h e 4 m/s. Oportunidade potencial para investigar fornecedores de engenharia, montagem e componentes."
+      "title": "CSN Mineração fecha contratos de R$ 734 milhões para expansão da Mina Casa de Pedra - Times Brasil | CNBC",
+      "text": "CSN Mineração fecha contratos de R$ 734 milhões para expansão da Mina Casa de Pedra - Times Brasil | CNBC"
     },
     {
-      "title": "Vale detalha expansões no Pará e modernizações em Minas Gerais",
-      "text": "Serra Sul +20, Serra Norte e Serra Leste avançam; Brucutu, Timbopeba, Itabira e Vargem Grande entram em modernização."
+      "title": "MINÉRIO DE FERRO | Vale planeja nova planta de beneficiamento na mina Fazendão - Brasil Mineral",
+      "text": "MINÉRIO DE FERRO | Vale planeja nova planta de beneficiamento na mina Fazendão - Brasil Mineral"
     },
     {
-      "title": "Martin divulga 99,7% de eficiência de limpeza em bauxita",
-      "text": "Case EcoSafe no Pará com payback estimado de 3,3 meses. Concorrente reforçando prova de desempenho e replicação."
+      "title": "Cedro obtém licenças para investir R$ 3,5 bi em expansão de mina em Mariana - CNN Brasil",
+      "text": "Cedro obtém licenças para investir R$ 3,5 bi em expansão de mina em Mariana - CNN Brasil"
     }
   ],
   "signals": [
+    {
+      "id": "csn-mineracao-fecha-contratos-de-r-734-milhoes-para-expa-f4500fd8",
+      "category": "Oportunidades",
+      "alert": true,
+      "relevance": "alta",
+      "confidence": "Baixa",
+      "state": "Fato publicado",
+      "title": "CSN Mineração fecha contratos de R$ 734 milhões para expansão da Mina Casa de Pedra - Times Brasil | CNBC",
+      "company": "CSN Mineração",
+      "location": "Pará",
+      "date": "24/11/2026",
+      "summary": "CSN Mineração fecha contratos de R$ 734 milhões para expansão da Mina Casa de Pedra - Times Brasil | CNBC",
+      "why": "Sinal automático coletado de fonte pública por regras de termos. Pode indicar movimento de mercado, projeto ou concorrente relacionado a correias transportadoras, mas não confirma compra, contratação ou oportunidade para a Feeltech. Revisar a fonte original antes de qualquer decisão comercial.",
+      "products": [
+        "Equipamentos para correias transportadoras"
+      ],
+      "sourceName": "Google Notícias — mineração e investimentos no Brasil",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQbnBJT3ZOUnVoTHIxbmM5aE9IMUVFSnhwUEhqVm1VUDZoLUctOFRQejk3MFA0b2NuYU5ydVNHcXRvWFRWbWk0bGRXeWJpQmR1U1dlZDUwNFBJQnN3aWM5emwtQ1R3VThyVFNTZTVVLVBlMC03T0tYQ3ZBdEc3TmMwQ0pSeDRDS1VPdXdOVUMwOFlDdWFUZ1B4QlBfX0h1ZVNzZWFtRWIwY21oUDhu?oc=5",
+      "origin": "automatico_rss",
+      "reviewRecommended": true,
+      "detectedAt": "2026-12-28T17:58:14.312452Z"
+    },
+    {
+      "id": "minerio-de-ferro-vale-planeja-nova-planta-de-beneficiame-dee2ea51",
+      "category": "Oportunidades",
+      "alert": true,
+      "relevance": "alta",
+      "confidence": "Baixa",
+      "state": "Fato publicado",
+      "title": "MINÉRIO DE FERRO | Vale planeja nova planta de beneficiamento na mina Fazendão - Brasil Mineral",
+      "company": "Vale",
+      "location": "Brasil",
+      "date": "05/11/2026",
+      "summary": "MINÉRIO DE FERRO | Vale planeja nova planta de beneficiamento na mina Fazendão - Brasil Mineral",
+      "why": "Sinal automático coletado de fonte pública por regras de termos. Pode indicar movimento de mercado, projeto ou concorrente relacionado a correias transportadoras, mas não confirma compra, contratação ou oportunidade para a Feeltech. Revisar a fonte original antes de qualquer decisão comercial.",
+      "products": [
+        "Equipamentos para correias transportadoras"
+      ],
+      "sourceName": "Google Notícias — mineração e investimentos no Brasil",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMingFBVV95cUxNNTU1dDhGbHhUZVptNjZXSV91SHdsLXM5enZnUGxzVFpDczNBVF8wbDVHWGs2UzhGUmlnZ2s5dlhSTzlhZWJZUlo3TUtZOVl6bWZEdFFRTFBIeUdlaGlXalZRT29qNnYtUFpkcTI0VWFPRWRCNUJYakxTRURpVFo4eUVuUkdTbW9hMi1pX3Jtczg3YnNKanZNWHhJR1U5UQ?oc=5",
+      "origin": "automatico_rss",
+      "reviewRecommended": true,
+      "detectedAt": "2026-12-28T17:58:14.304518Z"
+    },
+    {
+      "id": "cedro-obtem-licencas-para-investir-r-3-5-bi-em-expansao-525bc3cd",
+      "category": "Oportunidades",
+      "alert": true,
+      "relevance": "alta",
+      "confidence": "Baixa",
+      "state": "Fato publicado",
+      "title": "Cedro obtém licenças para investir R$ 3,5 bi em expansão de mina em Mariana - CNN Brasil",
+      "company": "Cedro Mineração",
+      "location": "Mariana, MG",
+      "date": "25/09/2026",
+      "summary": "Cedro obtém licenças para investir R$ 3,5 bi em expansão de mina em Mariana - CNN Brasil",
+      "why": "Sinal automático coletado de fonte pública por regras de termos. Pode indicar movimento de mercado, projeto ou concorrente relacionado a correias transportadoras, mas não confirma compra, contratação ou oportunidade para a Feeltech. Revisar a fonte original antes de qualquer decisão comercial.",
+      "products": [
+        "Equipamentos para correias transportadoras"
+      ],
+      "sourceName": "Google Notícias — mineração e investimentos no Brasil",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPdXBoRndJelgtRGlRZTVoTFRWUkt4WjE1cFFnekVFbWZrajNXQ3plOUFxeDR5d3pjelBlT01meWRVOEp3cjZtcFcxZVFSdUlWVkNSckhoanlXMzhzWUp3TXFpcmdvaE56MWQ5YlhwbjhhbkJOM25DN2xJUlBfaWNpdXlCSmN3RDlNNlB1em5VMEt4LUlTV2lSOHZwRTA5ckxxYnMzVVNvZk94d1NRR2c?oc=5",
+      "origin": "automatico_rss",
+      "reviewRecommended": true,
+      "detectedAt": "2026-12-28T17:58:14.294456Z"
+    },
+    {
+      "id": "ouro-projeto-cabacal-da-meridian-vale-us-2-1-bilhoes-e-r-ab0f9f4c",
+      "category": "Clientes e setor",
+      "alert": false,
+      "relevance": "media",
+      "confidence": "Baixa",
+      "state": "Fato publicado",
+      "title": "OURO | Projeto Cabaçal, da Meridian, vale US$ 2,1 bilhões e requer investimento de US$ 322 milhões - Brasil Mineral",
+      "company": "Vale",
+      "location": "Brasil",
+      "date": "02/11/2026",
+      "summary": "OURO | Projeto Cabaçal, da Meridian, vale US$ 2,1 bilhões e requer investimento de US$ 322 milhões - Brasil Mineral",
+      "why": "Sinal automático coletado de fonte pública por regras de termos. Pode indicar movimento de mercado, projeto ou concorrente relacionado a correias transportadoras, mas não confirma compra, contratação ou oportunidade para a Feeltech. Revisar a fonte original antes de qualquer decisão comercial.",
+      "products": [
+        "Equipamentos para correias transportadoras"
+      ],
+      "sourceName": "Google Notícias — Vale, projetos e expansão",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPLVUzQ1A2U2ZEb0o2LWhmMHlPUE1ROE1ITUhac3FMdDg2VlhQVTBhY25wS3VTa1A5Q3FmZFd5U0daQXZJdUlqdnRvX2I2RjBHM1EteGtlTzNGWURnZDJ2TC1FVDB2Zl9ENUJnUTRRWFRWT0NSZ3RKeEhoMjNhYnhmQ1B0MVVZRVlFYlY4bk5Jbm1YZ2FJUU9XalZ3NS1YdWUwRThiTXB5MlNhMTdfWU9kSmRDNzg1dldNXzJrZEpiLVk5QQ?oc=5",
+      "origin": "automatico_rss",
+      "reviewRecommended": true,
+      "detectedAt": "2026-12-28T17:58:20.986506Z"
+    },
+    {
+      "id": "vale-projeto-serra-sul-20-conquista-awp-awards-2026-bras-4e4a113a",
+      "category": "Clientes e setor",
+      "alert": false,
+      "relevance": "media",
+      "confidence": "Baixa",
+      "state": "Fato publicado",
+      "title": "VALE | Projeto Serra Sul+20 conquista AWP Awards 2026 - Brasil Mineral",
+      "company": "Vale",
+      "location": "Brasil",
+      "date": "25/11/2026",
+      "summary": "VALE | Projeto Serra Sul+20 conquista AWP Awards 2026 - Brasil Mineral",
+      "why": "Sinal automático coletado de fonte pública por regras de termos. Pode indicar movimento de mercado, projeto ou concorrente relacionado a correias transportadoras, mas não confirma compra, contratação ou oportunidade para a Feeltech. Revisar a fonte original antes de qualquer decisão comercial.",
+      "products": [
+        "Equipamentos para correias transportadoras"
+      ],
+      "sourceName": "Google Notícias — Vale, projetos e expansão",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQd2o1SlUxTnhZV3dscnBLajYyWXRDdG9Wd1F6dXV2Tk9GT09CTFQxY25PNFJSR2xRVVBoTnNiZzRXRlVfRzFFYVBjM1p3dS1TcUtzQ2h0XzQ3NmhnejBTU2x5Rno1dHlwR2VLUmE2R0F4eHU1SEtFMlpOaTI2Sk8yYlQ4d3l4R0xzWEEw?oc=5",
+      "origin": "automatico_rss",
+      "reviewRecommended": true,
+      "detectedAt": "2026-12-28T17:58:21.004423Z"
+    },
+    {
+      "id": "cobre-vale-base-metals-deve-iniciar-novo-projeto-em-salo-820305ec",
+      "category": "Clientes e setor",
+      "alert": false,
+      "relevance": "media",
+      "confidence": "Baixa",
+      "state": "Fato publicado",
+      "title": "COBRE | Vale Base Metals deve iniciar novo projeto em Salobo antes do previsto - Brasil Mineral",
+      "company": "Vale",
+      "location": "Brasil",
+      "date": "13/08/2026",
+      "summary": "COBRE | Vale Base Metals deve iniciar novo projeto em Salobo antes do previsto - Brasil Mineral",
+      "why": "Sinal automático coletado de fonte pública por regras de termos. Pode indicar movimento de mercado, projeto ou concorrente relacionado a correias transportadoras, mas não confirma compra, contratação ou oportunidade para a Feeltech. Revisar a fonte original antes de qualquer decisão comercial.",
+      "products": [
+        "Equipamentos para correias transportadoras"
+      ],
+      "sourceName": "Google Notícias — Vale, projetos e expansão",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPa2Vtb2J2cWZtVEU4TmRMQmtNQzZmcXNNdVdVeEE5TmtQX2FTU3pyajB0RXZwWjJ0VmUxTFdxYnlCcFJDdzA4Z1E4U3V6Z1RmN0V6U3MwWVk3SXU1b21tV2JfREV1OGF2TVB4Nk03Zm5iZndHTUE0REhIazlfZFgtZ3pKbzd2RkJZZ3JRLXNhS01xcFpiRFVPVEd3NkZER1hxWVJzQWF6Y2R4VElW?oc=5",
+      "origin": "automatico_rss",
+      "reviewRecommended": true,
+      "detectedAt": "2026-12-28T17:58:20.994731Z"
+    },
+    {
+      "id": "vale-avanca-com-projeto-serra-sul-20-para-ampliar-produc-91143a03",
+      "category": "Mercado",
+      "alert": false,
+      "relevance": "media",
+      "confidence": "Baixa",
+      "state": "Fato publicado",
+      "title": "Vale avança com projeto Serra Sul +20 para ampliar produção de minério de ferro - BNamericas",
+      "company": "Vale",
+      "location": "Pará",
+      "date": "04/08/2026",
+      "summary": "Vale avança com projeto Serra Sul +20 para ampliar produção de minério de ferro - BNamericas",
+      "why": "Sinal automático coletado de fonte pública por regras de termos. Pode indicar movimento de mercado, projeto ou concorrente relacionado a correias transportadoras, mas não confirma compra, contratação ou oportunidade para a Feeltech. Revisar a fonte original antes de qualquer decisão comercial.",
+      "products": [
+        "Equipamentos para correias transportadoras"
+      ],
+      "sourceName": "Google Notícias — Vale, projetos e expansão",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOMlVhVzJDWFFPSFU3bGxNLUpoUnhBZUJfSl9mYzYtUmNERWlzbF9vMFRwa1hTc2o2YXVyT2ZINkdQWlBITjFQUUJPMnFWZ2ZvdmM4cFcyQkFrLVI2bFhjLVZYckRESURBNHhVOERKczRILVIzejZuTGJvcklwc3V5d1YyZjNEbDZUY2lBN1lMV28ybVZGSEo5T0xMMWFLT2c3Q2dvOUdtcWZjLWl3S2p2Y2t3UG1kUGlR?oc=5",
+      "origin": "automatico_rss",
+      "reviewRecommended": true,
+      "detectedAt": "2026-12-28T17:58:21.001977Z"
+    },
     {
       "id": "cedro-tcld-mariana",
       "category": "Oportunidades",

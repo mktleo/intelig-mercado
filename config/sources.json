@@ -49,7 +49,7 @@
       "url": "https://news.google.com/rss/search?q=Vale+minera%C3%A7%C3%A3o+investimento+expans%C3%A3o+projeto+when%3A180d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
       "enabled": true,
       "confidence": "baixa",
-      "defaultCategory": "Clientes e setor",
+      "defaultCategory": "Mercado",
       "companyHint": "Vale",
       "terms": [
         "vale",
@@ -135,6 +135,21 @@
         "correias transportadoras",
         "lançamento"
       ]
+    },
+    {
+      "id": "revista-mineracao",
+      "name": "Revista Mineração & Sustentabilidade",
+      "url": "https://news.google.com/rss/search?q=site%3Arevistamineracao.com.br+minera%C3%A7%C3%A3o+correia+equipamentos+when%3A180d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "enabled": true,
+      "confidence": "media",
+      "defaultCategory": "Mercado",
+      "terms": [
+        "mineração",
+        "correia transportadora",
+        "equipamentos",
+        "investimento",
+        "expansão"
+      ]
     }
   ],
   "requiredAnyTerms": [
@@ -191,27 +206,25 @@
       "case",
       "eficiência de limpeza"
     ],
-    "Clientes e setor": [
-      "vale",
-      "cedro",
-      "samarco",
-      "csn mineração",
-      "gerdau",
-      "usiminas",
-      "anglo american",
-      "nexa",
-      "manutenção",
-      "parada programada"
-    ],
     "Mercado": [
+      "anglo american",
+      "cedro",
+      "csn mineração",
+      "demanda",
+      "exportação",
+      "gerdau",
+      "investimento",
+      "manutenção",
+      "mercado",
       "mineração",
       "minério",
-      "investimento",
-      "produção",
-      "exportação",
-      "mercado",
+      "nexa",
+      "parada programada",
       "preço",
-      "demanda"
+      "produção",
+      "samarco",
+      "usiminas",
+      "vale"
     ]
   },
   "relevanceRules": {

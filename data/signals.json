@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28",
+  "updatedAt": "2027-01-01",
   "generatedBy": "curadoria manual + automação RSS por regras",
   "executiveSummary": [
     {
@@ -16,6 +16,28 @@
     }
   ],
   "signals": [
+    {
+      "id": "vale-antecipa-projeto-de-cobre-em-salobo-e-reduz-investi-e1bd2b65",
+      "category": "Mercado",
+      "alert": false,
+      "relevance": "media",
+      "confidence": "Baixa",
+      "state": "Fato publicado",
+      "title": "Vale antecipa projeto de cobre em Salobo e reduz investimento para US$ 215 milhões - ADVFN",
+      "company": "Vale",
+      "location": "Pará",
+      "date": "13/08/2026",
+      "summary": "Vale antecipa projeto de cobre em Salobo e reduz investimento para US$ 215 milhões - ADVFN",
+      "why": "Sinal automático coletado de fonte pública por regras de termos. Pode indicar movimento de mercado, projeto ou concorrente relacionado a correias transportadoras, mas não confirma compra, contratação ou oportunidade para a Feeltech. Revisar a fonte original antes de qualquer decisão comercial.",
+      "products": [
+        "Equipamentos para correias transportadoras"
+      ],
+      "sourceName": "Google Notícias — Vale, projetos e expansão",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNbG9vWWtvd1ViRXF5OEtiNTFkZm1NZDNJRUJQQy1DV0FFM05GVzcxX3djd3Rnblh3ampKUW1VdWVUNVgydVFjdTlDemxpWHMwblQwakVFMDFzQ2lNNXdfVURGNnY1RHNfZHBpRm51SThJeTBIQ3VkbldOTWJrVDVWU2c4YzJmcm5peGxwcGg1MmpFbEVXOUNkc2h3NHNlbjJPRTFKdHR3VlY0NGh2M1RZYTBMTG01NC1Y?oc=5",
+      "origin": "automatico_rss",
+      "reviewRecommended": true,
+      "detectedAt": "2027-01-01T11:31:56.386919Z"
+    },
     {
       "id": "csn-mineracao-fecha-contratos-de-r-734-milhoes-para-expa-f4500fd8",
       "category": "Oportunidades",
